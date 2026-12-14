@@ -20,12 +20,12 @@ from roi import from_roi, masked_roi
 SIZE = 384
 
 
-def roi(root, idx):
+def roi(root, idx, normalize=False):
     with Image.open(root / "frames" / f"frame_{idx:06d}.png") as img:
         rgb = np.asarray(img.convert("RGB"))
     with Image.open(root / "mask_png" / f"mask_{idx:06d}.png") as img:
         mask = np.asarray(img.convert("L")) > 0
-    crop, origin, side = masked_roi(rgb, mask, SIZE)
+    crop, origin, side = masked_roi(rgb, mask, SIZE, normalize=normalize)
     gray = cv2.cvtColor(crop, cv2.COLOR_RGB2GRAY)
     return gray[..., None], origin, side, mask
 
@@ -62,7 +62,7 @@ def silhouette_iou(points, rvec, tvec, intrinsics, mask):
     return float(np.count_nonzero(silhouette & mask) / np.count_nonzero(silhouette | mask))
 
 
-def candidate(matches, reference, query, depth, intrinsics, seed):
+def candidate(matches, reference, query, depth, intrinsics, seed, record_spatial=False):
     points, ref_roi, pixels = reference
     _, origin, side, _ = ref_roi
     _, query_origin, query_side, mask = query
@@ -84,6 +84,11 @@ def candidate(matches, reference, query, depth, intrinsics, seed):
     if not solved or count < 12:
         return None, metrics
     take = inliers.ravel()
+    if record_spatial:
+        roi_uv = matches[usable][take, 2:4]
+        cells = np.clip(np.floor(4 * roi_uv / SIZE).astype(int), 0, 3)
+        metrics["ransac_query_grid_4x4"] = np.bincount(
+            4 * cells[:, 1] + cells[:, 0], minlength=16).reshape(4, 4).tolist()
     solved, rvec, tvec = cv2.solvePnP(
         xyz[take], uv[take], intrinsics, None, rvec, tvec, True, flags=cv2.SOLVEPNP_ITERATIVE)
     if not solved:
@@ -111,14 +116,15 @@ def candidate(matches, reference, query, depth, intrinsics, seed):
     return pose.tolist(), metrics
 
 
-def solve(idx, query_root, query_depth_dir, depth_step, intrinsics, ranked, references, matcher, seed):
-    query = roi(query_root, idx)
+def solve(idx, query_root, query_depth_dir, depth_step, intrinsics, ranked, references, matcher, seed,
+          normalize=False, record_spatial=False):
+    query = roi(query_root, idx, normalize)
     depth = read_query_depth(query_depth_dir, idx, depth_step)
     match_groups = matcher.predict(np.stack([references[ref][1][0] for ref in ranked]),
                                    np.stack([query[0]] * len(ranked)))
     results = []
     for ref, matches in zip(ranked, match_groups, strict=True):
-        pose, metrics = candidate(matches, references[ref], query, depth, intrinsics, seed)
+        pose, metrics = candidate(matches, references[ref], query, depth, intrinsics, seed, record_spatial)
         results.append({"reference_id": int(ref), "pose": pose, **metrics})
     valid = [row for row in results if row["pose"] is not None]
     selected = max(valid, key=lambda row: (row["depth_inlier_rate"], row["mask_iou"],
@@ -130,9 +136,9 @@ def solve(idx, query_root, query_depth_dir, depth_step, intrinsics, ranked, refe
             "candidates": results}
 
 
-def features(prefix):
+def features(prefix, mode="raw"):
     ids = np.load(prefix.with_name(prefix.name + "_ids.npy"))
-    vectors = np.load(prefix.with_name(prefix.name + "_raw.npy"))
+    vectors = np.load(prefix.with_name(prefix.name + f"_{mode}.npy"))
     return ids, vectors
 
 

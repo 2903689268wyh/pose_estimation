@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
+import tempfile
 
 import numpy as np
 import yaml
@@ -85,6 +86,11 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--domain", choices=("L0", "L4"), required=True)
     args = parser.parse_args()
+    # Linux AF_UNIX limits socket paths to 107 bytes. Multiprocessing adds
+    # temporary path components for its Manager; keep only IPC paths short.
+    if len(os.fsencode(tempfile.gettempdir())) > 70:
+        os.environ["TMPDIR"] = "/tmp"
+        tempfile.tempdir = "/tmp"
     domain = args.domain
     baseline = args.a_l0 if domain == "L0" else args.a_l4
     dataset = args.l0 if domain == "L0" else args.l4

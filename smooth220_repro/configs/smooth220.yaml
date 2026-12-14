@@ -1,0 +1,25 @@
+# smooth220 pose tracking and neural reconstruction.
+# Depth and masks are produced by the in-progress render. This file only points at them.
+
+dataset_root: /home/sun/Documents/Codex/2026-12-04/new-chat/JUICE_CW_Dataset_20261208_fov5p5_cpu4s/smooth220_rgbd_v1
+bundlesdf_root: /home/sun/Desktop/wuyuhang/BundleSDF
+output_dir: /home/sun/下载/JUICE_CW_Dataset_Server_With_Scene_20261208/smooth220_repro/outputs/smooth220
+
+frame_start: 0
+frame_end: null
+stride: 1
+
+# tracker_units = meters / meters_per_unit.
+# null: choose the ratio so the maximum valid depth in the selected frames equals target_max_depth_units.
+meters_per_unit: null
+target_max_depth_units: 3.0
+# Stock BundleSDF zfar is 1.0 and would discard a scaled depth of 3.
+# The generated tracker config sets zfar to target_max_depth_units + zfar_margin_units.
+# Neighbor thresholds and the SDF truncation stay at the BundleSDF defaults.
+zfar_margin_units: 1.0
+
+image_downscale: 1
+erode_mask: 0
+use_gui: false
+start_nerf_keyframes: 5
+debug_level: 2

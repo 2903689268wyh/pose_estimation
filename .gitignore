@@ -1,0 +1,21 @@
+# 默认忽略所有文件，下面只放行源码和指定配置
+*
+!/.gitignore
+
+!/trfe/
+!/trfe/*.py
+
+!/smooth220_repro/
+!/smooth220_repro/*.py
+!/smooth220_repro/*.sh
+!/smooth220_repro/configs/
+!/smooth220_repro/configs/smooth220.yaml
+
+!/JUICE_CW_Dataset_Config_20261208/
+!/JUICE_CW_Dataset_Config_20261208/scripts/
+!/JUICE_CW_Dataset_Config_20261208/scripts/*.py
+!/JUICE_CW_Dataset_Config_20261208/render_all_cases.sh
+!/JUICE_CW_Dataset_Config_20261208/cases.json
+
+!/reports/
+!/reports/build_weekly_report.py

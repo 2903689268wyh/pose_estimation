@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "dataset_id": "juice_osiris_cw_five_cases",
+  "reference_frame": {
+    "name": "nominal LVLH",
+    "reference_altitude_m": 500000,
+    "mean_motion_rad_s": 0.001108508340308963,
+    "axes": [
+      "X radial outward",
+      "Y along track",
+      "Z positive orbit normal"
+    ],
+    "position_unit": "m",
+    "time_unit": "s",
+    "quaternion_order": "wxyz"
+  },
+  "frame_indexing": {
+    "dataset_base": 0,
+    "blender_base": 1
+  },
+  "target_motion": {
+    "along_track_acceleration_m_s2": 1e-07,
+    "spin_rate_deg_s": 0.01,
+    "drift_axis": "+Y nominal LVLH",
+    "spin_axis": "+Z nominal LVLH",
+    "initial_offset_m": [
+      0,
+      0,
+      0
+    ],
+    "initial_velocity_offset_m_s": [
+      0,
+      0,
+      0
+    ],
+    "initial_yaw_deg": 0
+  },
+  "camera": {
+    "object": "JUICE_NAVCAM1_Camera",
+    "resolution_px": 1024,
+    "full_fov_deg": 4.0
+  },
+  "scene": {
+    "asset_package": "JUICE_CW_Render_Transfer_20261202",
+    "packed_blend": "renders/juice_osiris_cw_detailed_v3/04_oxidized_service/JUICE_04_oxidized_service.blend",
+    "observer_root": "JUICE_Observer_Frame",
+    "target_root": "Osiris_Target_Frame",
+    "meters_per_blender_unit": 1.0
+  },
+  "cases": {
+    "smooth220": {
+      "name_zh": "220° 平滑螺旋接近",
+      "trajectory_csv": "trajectories/smooth220/trajectory.csv",
+      "assumptions_json": "trajectories/smooth220/assumptions.json",
+      "states_mild_csv": "trajectories/smooth220/states_mild.csv",
+      "frame_count": 601,
+      "duration_s": 5400.0,
+      "sample_interval_s": 9.0,
+      "nominal_angular_sweep_deg": 220.0,
+      "nominal_range_start_end_m": [
+        300.0,
+        80.0
+      ],
+      "mild_range_start_end_m": [
+        300.0,
+        80.94489025001933
+      ],
+      "mild_range_min_max_m": [
+        80.92315910940188,
+        300.0
+      ],
+      "target_end_drift_m": 1.458,
+      "target_end_yaw_deg": 54.0
+    },
+    "full360": {
+      "name_zh": "360° 全圈螺旋接近",
+      "trajectory_csv": "trajectories/full360/trajectory.csv",
+      "assumptions_json": "trajectories/full360/assumptions.json",
+      "states_mild_csv": "trajectories/full360/states_mild.csv",
+      "frame_count": 601,
+      "duration_s": 7200.0,
+      "sample_interval_s": 12.0,
+      "nominal_angular_sweep_deg": 360.0,
+      "nominal_range_start_end_m": [
+        300.0,
+        80.0
+      ],
+      "mild_range_start_end_m": [
+        300.0,
+        80.04197938581979
+      ],
+      "mild_range_min_max_m": [
+        80.04143908286248,
+        300.0
+      ],
+      "target_end_drift_m": 2.592,
+      "target_end_yaw_deg": 72.0
+    },
+    "free_drift": {
+      "name_zh": "自由 C-W 漂移",
+      "trajectory_csv": "trajectories/free_drift/trajectory.csv",
+      "assumptions_json": "trajectories/free_drift/assumptions.json",
+      "states_mild_csv": "trajectories/free_drift/states_mild.csv",
+      "frame_count": 601,
+      "duration_s": 5668.144369061164,
+      "sample_interval_s": 9.446907281768606,
+      "nominal_angular_sweep_deg": -378.72218698468413,
+      "nominal_range_start_end_m": [
+        105.94810050208545,
+        100.00491161028553
+      ],
+      "mild_range_start_end_m": [
+        105.94810050208545,
+        100.00189270177377
+      ],
+      "mild_range_min_max_m": [
+        92.20918858101537,
+        201.46061098531638
+      ],
+      "target_end_drift_m": 1.606393029425989,
+      "target_end_yaw_deg": 56.681443690611644
+    },
+    "two_impulse": {
+      "name_zh": "两脉冲滑移接近",
+      "trajectory_csv": "trajectories/two_impulse/trajectory.csv",
+      "assumptions_json": "trajectories/two_impulse/assumptions.json",
+      "states_mild_csv": "trajectories/two_impulse/states_mild.csv",
+      "frame_count": 601,
+      "duration_s": 1800.0,
+      "sample_interval_s": 3.0,
+      "nominal_angular_sweep_deg": -143.13010235415598,
+      "nominal_range_start_end_m": [
+        300.0,
+        100.0
+      ],
+      "mild_range_start_end_m": [
+        300.0,
+        100.09728389921477
+      ],
+      "mild_range_min_max_m": [
+        100.09728389921477,
+        300.0
+      ],
+      "target_end_drift_m": 0.162,
+      "target_end_yaw_deg": 18.0,
+      "burn_events": [
+        {
+          "time_s": 0.0,
+          "velocity_before_lvlh_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_v_lvlh_m_s": [
+            -0.28022450935375054,
+            -0.5575738100123647,
+            0.0
+          ],
+          "delta_v_magnitude_m_s": 0.6240307117876931,
+          "velocity_after_lvlh_m_s": [
+            -0.28022450935375054,
+            -0.5575738100123647,
+            0.0
+          ]
+        },
+        {
+          "time_s": 1800.0,
+          "velocity_before_lvlh_m_s": [
+            0.008358149514233082,
+            0.2848925286224473,
+            -0.0
+          ],
+          "delta_v_lvlh_m_s": [
+            -0.008358149514233082,
+            -0.2848925286224473,
+            0.0
+          ],
+          "delta_v_magnitude_m_s": 0.28501510754378306,
+          "velocity_after_lvlh_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "approach_flyaround": {
+      "name_zh": "接近后定距绕飞",
+      "trajectory_csv": "trajectories/approach_flyaround/trajectory.csv",
+      "assumptions_json": "trajectories/approach_flyaround/assumptions.json",
+      "states_mild_csv": "trajectories/approach_flyaround/states_mild.csv",
+      "frame_count": 601,
+      "duration_s": 7200.0,
+      "sample_interval_s": 12.0,
+      "nominal_angular_sweep_deg": -360.0,
+      "nominal_range_start_end_m": [
+        300.0,
+        110.0
+      ],
+      "mild_range_start_end_m": [
+        300.0,
+        110.03053423482046
+      ],
+      "mild_range_min_max_m": [
+        108.58723591693054,
+        300.0
+      ],
+      "target_end_drift_m": 2.592,
+      "target_end_yaw_deg": 72.0,
+      "flyaround_start_s": 1800.0,
+      "nominal_flyaround_radius_m": 110.0
+    }
+  }
+}

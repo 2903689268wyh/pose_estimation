@@ -30,13 +30,16 @@ def digest(path):
 
 
 def read_depth(path):
-    with OpenEXR.InputFile(str(path)) as exr:
+    exr = OpenEXR.InputFile(str(path))
+    try:
         header = exr.header()
         window = header["dataWindow"]
         shape = (window.max.y - window.min.y + 1, window.max.x - window.min.x + 1)
         channel = "Depth.V" if "Depth.V" in header["channels"] else next(iter(header["channels"]))
         return np.frombuffer(exr.channel(channel, Imath.PixelType(Imath.PixelType.FLOAT)),
                              dtype=np.float32).reshape(shape)
+    finally:
+        exr.close()
 
 
 def transform(points, pose):
